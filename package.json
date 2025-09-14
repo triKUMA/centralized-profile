@@ -2,12 +2,20 @@
   "packageManager": "pnpm@10.16.1+sha512.0e155aa2629db8672b49e8475da6226aa4bdea85fdcdfdc15350874946d4f3c91faaf64cbdc4a5d1ab8002f473d5c3fcedcd197989cf0390f9badd3c04678706",
   "scripts": {
     "in:backend": "cd backend &&",
-    "dev:backend": "pnpm run in:backend cargo run",
-    "dev:backend:watch": "pnpm run in:backend bacon run",
+    "dev:backend": "run-s services:start \"in:backend cargo run\"",
+    "dev:backend:watch": "run-s services:start \"in:backend bacon run\"",
+    "services:start": "pnpx supabase start",
+    "services:stop": "pnpx supabase stop",
+    "db:migration:new": "pnpx supabase migration new",
+    "db:migration:run": "pnpx supabase migration up",
+    "db:migration:run:full": "pnpx supabase db reset",
+    "db:remote:pull": "bunx supabase db pull",
+    "db:remote:push": "bunx supabase db push",
     "postinstall": "run-p install:*",
     "install:backend": "pnpm run in:backend cargo install --locked bacon"
   },
   "devDependencies": {
-    "npm-run-all": "^4.1.5"
+    "npm-run-all": "^4.1.5",
+    "supabase": "^2.40.7"
   }
 }
